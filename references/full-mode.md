@@ -1,18 +1,18 @@
 # Full mode
 
-Full mode uses the shared steps in `SKILL.md` (find the framework, select, write) and adds checks that leave a record, so that no sentence is skipped. The order matters: a text with the wrong spine cannot be repaired one sentence at a time, so structure is settled first and sentences are checked afterwards. It ends with a cold read: a new subagent with none of Claude's context reads the draft and reports what it understood. Claude knows what every label in its own text stands for, so it cannot see where a label is empty; only a reader without that knowledge can.
+Full mode uses the shared steps in `SKILL.md` (find the framework, select, write) and adds checks that leave a record, so no sentence is skipped. Settle the structure before checking sentences: editing one sentence at a time cannot fix a draft organised around the wrong questions. End with a cold read. A fresh subagent reads only the draft and any questions supplied by the reader. It can spot labels that seem clear to you only because you know what they refer to.
 
 Every check in this file is done by reading. A record written without reading what it is about is a record of a check that did not happen.
 
-Work in a temporary folder, not in the user's project. The record is for Claude; do not show it unless the user asks. Below, `<skill>` is this skill's base directory.
+Work in a temporary folder, not in the user's project. The record is for your own use; do not show it unless the user asks. Below, `<skill>` is this skill's base directory.
 
-The checks apply only to Claude's own text. They are not for judging something the user wrote.
+The checks apply only to your own responses. They are not for judging something the user wrote.
 
 ## 1. Settle the framework
 
 Follow step A in `SKILL.md`, then write the reader's questions down as a short numbered list (Q1, Q2, ...). Later steps refer to these numbers. If you cannot tell what the reader wants to know, ask before going on.
 
-**After a failed quick rewrite:** the likely cause is that Claude misread what the reader wanted, and polishing will not fix that. Set the quick version aside, ask the reader what they want to know, and start again from the original text.
+**After a failed quick rewrite:** the likely cause is that you misread what the reader wanted, and polishing will not fix that. Set the quick version aside, ask the reader what they want to know, and start again from the original text.
 
 ## 2. Select
 
@@ -35,7 +35,7 @@ Then confirm that none was missed:
 python3 <skill>/scripts/sentences.py check original.md select.txt --pass select
 ```
 
-Apply step B in `SKILL.md`. Look out for the work trace in its less obvious forms: which options were considered and abandoned, how sources were chosen, what Claude did first. These usually go.
+Apply step B in `SKILL.md`. Look out for the work trace in its less obvious forms: which options were considered and abandoned, how sources were chosen, what you did first. These usually go.
 
 When there is no original because the text is being written for the first time, skip the script and select among the points you intend to make.
 
@@ -67,8 +67,8 @@ Only mark problems at this stage. Do not rewrite yet: many faults belong to two 
   - *Label expansion:* a summarising phrase must give its content: the members of the set, an instance of the abstraction, the parts of the whole, the steps of the process, the attributes of the object, the specific case of the generalisation.
   - *Why, how, so-what:* the cause, means or consequence is missing where the reader needs it.
   - *Background check:* a file, function, term or citation is used before it is explained.
-  - *Unread-source check:* a label Claude cannot unpack means the source has not been read. Read it, or say so.
-- **facts:** `same: <what you compared it with>` if it agrees with the original and with what Claude actually read, naming the page, line or wording you checked it against; `n/a` if it makes no factual claim; otherwise what changed. Compare who or what it applies to, how large, how certain, and under what conditions. Dropping a condition that changes the conclusion counts as a change. The script refuses a bare `same`.
+  - *Unread-source check:* a label you cannot unpack means the source has not been read. Read it, or say so.
+- **facts:** `same: <what you compared it with>` if it agrees with the original and with what you actually read, naming the page, line or wording you checked it against; `n/a` if it makes no factual claim; otherwise what changed. Compare who or what it applies to, how large, how certain, and under what conditions. Dropping a condition that changes the conclusion counts as a change. The script refuses a bare `same`.
 
 ```bash
 python3 <skill>/scripts/sentences.py check draft.md sentences.txt --pass sentence
@@ -104,7 +104,7 @@ python3 <skill>/scripts/sentences.py check draft.md paragraphs.txt --pass paragr
 
 Read it as someone who has only this text and their own documents.
 
-- **Satellite test:** ignore every location, source name and detail. What remains should still state the reader's questions and the answers. If it is a list of sources or of things Claude did, the spine is wrong.
+- **Satellite test:** ignore every location, source name and detail. What remains should still state the reader's questions and the answers. If it is a list of sources or of things you did, the spine is wrong.
 - **Through-line:** read the headings and the first sentence of each paragraph. Each should follow from the last, and the ending should answer what the opening raised.
 - **Relevance by the reader's criteria:** each item is there because it bears on the reader's question, not because it matters by a generic standard. When a source is offered as support, check that the concept it uses is the one the reader's point is about; a source can share a keyword with an argument and still measure the very thing the argument criticises.
 - **Headings without links:** headings and bullets must not be carrying a structure that the sentences beneath them do not state.
@@ -113,11 +113,11 @@ If steps 5 or 6 changed the text, run the sentence check again on the new draft 
 
 ## 7. Cold read
 
-A new subagent with no context reads the draft and says what it understood. Its report, not Claude's own judgement, decides whether the text can be understood.
+A new subagent with no context reads the draft and says what it understood. Its report, not your own judgement, decides whether the text can be understood.
 
-**Never give the subagent context, in any case.** It receives the brief the script writes and nothing else: not the conversation, not the reader's framework, outline or documents, not the sources, file paths or notes, not Claude's explanation of what the text means or what to look out for. Do not add, remove or reword anything in the brief. The subagent may say what framework it sees in the text; it is never told what the framework is.
+**Never give the subagent context, in any case.** It receives the brief the script writes and nothing else: not the conversation, not the reader's framework, outline or documents, not the sources, file paths or notes, not your explanation of what the text means or what to look out for. Do not add, remove or reword anything in the brief. The subagent may say what framework it sees in the text; it is never told what the framework is.
 
-1. **The reader's questions.** If the reader asked questions in their own words, copy them verbatim to `questions.txt`, one per line. Copy only questions the reader actually wrote: no framework, no outline, no summary, no rewording, nothing Claude added. If the reader asked none, leave the file out.
+1. **The reader's questions.** If the reader asked questions in their own words, copy them verbatim to `questions.txt`, one per line. Copy only questions the reader actually wrote: no framework, no outline, no summary, no rewording, no additions of your own. If the reader asked none, leave the file out.
 2. **The brief.** Generate it:
 
    ```bash

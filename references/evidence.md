@@ -20,7 +20,7 @@ Used in the skill:
 - **Connective test.** In their earthquake example they insert candidate connectives ("However?", "Indeed?", "For example?") and show that the connections were never articulated in the original.
 - **Cause of the failure.** Writers produce prose linearly, rushing to record new thoughts before they escape. In the authors' words, such writers attend more to unburdening themselves of information than to the reader's need to receive it. This is the work-trace spine.
 - **Logical gaps.** Gaps appear when connections are so clear in the writer's mind that stating them seems unnecessary.
-- **Structure hides missing thought.** In three of their four examples, fixing the structure exposed conceptual gaps that could only be closed by adding content. This is why the skill treats an unexpandable label as a sign that Claude may not have the content.
+- **Structure hides missing thought.** In three of their four examples, fixing the structure exposed conceptual gaps that could only be closed by adding content. This is why the skill treats an unexpandable label as a sign that the writer may not have the underlying information.
 - **Lists.** A numbered list can occupy a stress position if the sentence clearly announces that the list is all that remains of it.
 
 ## McNamara, D. S., Kintsch, E., Songer, N. B., & Kintsch, W. (1996). Are good texts always better? Interactions of text coherence, background knowledge, and levels of understanding in learning from text. *Cognition and Instruction*, 14(1), 1–43.
@@ -53,7 +53,7 @@ The theory describes a text as a tree of relations between spans, mostly asymmet
 
 Used in the skill:
 
-- **Why a purely syntactic check is not enough.** Since relations carry no reliable formal marker, a missing relation cannot be found by parsing sentence form. The script in full mode therefore only splits the text and records the answers; judging each sentence is left to Claude.
+- **Why a purely syntactic check is not enough.** Since relations carry no reliable formal marker, a missing relation cannot be found by parsing sentence form. The script in full mode therefore only splits the text and records the answers; the writer judges each sentence.
 - **Relational propositions.** Each relation conveys an unstated proposition, such as "this result is evidence for that claim". These propositions are essential to coherence; suppressing one breaks the text at that point.
 - **Elaboration subtypes.** The six subtypes (set–member, abstract–instance, whole–part, process–step, object–attribute, generalisation–specific) form the checklist for expanding labels.
 - **Background.** This relation is defined as material without which the reader will not comprehend the nucleus sufficiently. It underlies the background check.
